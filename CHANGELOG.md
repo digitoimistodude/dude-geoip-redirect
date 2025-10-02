@@ -1,5 +1,17 @@
 # Changelog
 
+### 1.1.0: 2025-10-02
+
+* Add toast notification system to inform users when they're on the wrong regional site
+* Implement sessionStorage-based dismissal tracking for toast notifications
+* Add separate toast messages for US users on EU site and EU users on US site
+* Create plugin architecture with separate files for redirects, toast, and helpers
+* Add CSS styling with for toast
+* Add helper functions for site IDs and region detection
+* Add asset enqueuing for CSS and JavaScript files
+* Add manual region switching functionality via toast links
+
+
 ### 1.0.0: 2025-10-01
 
 * Implement geographic IP-based redirect functionality
