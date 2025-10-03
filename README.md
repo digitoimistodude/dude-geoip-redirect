@@ -1,3 +1,228 @@
 # Dude GeoIP Redirect
 
-A WordPress plugin that redirects users based on their geographic location using IP address detection.
+A WordPress multisite plugin that automatically redirects users to the appropriate regional site based on their geographic location using IP address detection. Features a toast notification system for manual region switching.
+
+## Features
+
+- **Automatic geographic redirect** - Redirects users to the appropriate regional site based on their IP address location (EU / outside EU)
+- **Persistent user preferences** - Remembers user's site choice for 30 days using secure cookies
+- **Toast notification** - Shows non-intrusive notification when users are on the "wrong" regional site
+- **Manual region switching** - Allows users to manually override automatic detection via URL parameters
+- **Admin protection** - Prevents redirects in WordPress admin area
+
+## Requirements
+
+- Developed and tested on WordPress 6.8.0
+- WordPress Multisite enabled
+- Developed on PHP 8.3
+- Server-side GeoIP detection (tested with MaxMind)
+
+## Installation
+
+1. Download or clone the plugin into your WordPress plugins directory:
+   ```bash
+   cd /path/to/wordpress/content/plugins/
+   git clone https://github.com/digitoimistodude/dude-geoip-redirect.git
+   ```
+
+2. Network activate the plugin from the WordPress Network Admin:
+   - Go to **Network Admin** → **Plugins**
+   - Find "Dude GeoIP Redirect"
+   - Click **Network Activate**
+
+3. Configure your GeoIP detection (see Configuration section below)
+
+## Configuration
+
+### Site IDs
+
+By default, the plugin is configured for a two-site multisite installation:
+
+- **Site ID 1**: EU/Main site
+- **Site ID 2**: US site
+
+To change these IDs, edit `inc/helpers.php`:
+
+```php
+function get_mainsite_id() {
+  return 1; // Change to your EU site ID
+}
+
+function get_multisite_id() {
+  return 2; // Change to your US site ID
+}
+```
+
+### GeoIP Detection
+
+The plugin expects your server to provide geographic information via `$_SERVER` variables. You can use a mock region for development:
+
+```php
+function get_detected_region() {
+  return 'us'; // Mock for development
+}
+```
+
+**For production**, replace the mock with actual server variable detection. Edit `inc/helpers.php`:
+
+#### Option 1: Custom Server Variables
+
+```php
+function get_detected_region() {
+  $country = $_SERVER['COUNTRY_CODE'] ?? 'UNKNOWN'; // Only if you need country data. The plugin uses only the region by default.
+  $region  = $_SERVER['REGION_SITE']  ?? 'UNKNOWN';
+  
+  return $region; // Returns 'eu' or 'us'
+}
+```
+
+## How It Works
+
+### Redirect Logic
+
+1. **First Visit (no cookie)**:
+   - Plugin detects user's geographic region via IP
+   - Redirects EU users to Site ID 1 (EU site)
+   - Redirects non-EU users to Site ID 2 (US site)
+   - Sets a 30-day cookie to remember the redirect
+
+2. **Subsequent Visits (cookie exists)**:
+   - No automatic redirect occurs
+   - If user is on the "wrong" site, shows toast notification
+   - User can switch sites via toast link
+
+3. **Manual override**:
+   - User can force site selection via URL: `?set_region=eu` or `?set_region=us`
+   - This sets a persistent cookie and redirects immediately
+   - Prevents redirect loop when user first enters the correct site and uses the "EU/US" toggle to navigate to the other site. Without setting the cookie here, user would get redirected back to their original site once to set the cookie
+
+### Toast Notification System
+
+The plugin shows a dismissible toast notification at the bottom of the page when:
+
+- A non-EU user is viewing the EU site
+- An EU user is viewing the US site
+
+**Toast features:**
+- Only appears once per session (uses sessionStorage)
+- Can be dismissed with the × button
+- Provides a direct link to switch to the appropriate site
+
+## Usage Examples
+
+### Manual Region Switching
+
+Add these links to your site navigation or footer:
+
+```php
+<?php if ( defined( 'DUDE_GEOIP_REDIRECT_VERSION' ) ) : ?>
+  <div class="region-toggle">
+    <a href="?set_region=eu">EU</a>
+    <a href="?set_region=us">US</a>
+  </div>
+<?php endif; ?>
+```
+
+### Check Current Region in Templates
+
+```php
+<?php
+use function Dude_GeoIP_Redirect\get_detected_region;
+
+$region = get_detected_region();
+
+if ( 'eu' === $region ) {
+  echo 'You are viewing from Europe';
+} else {
+  echo 'You are viewing from outside Europe';
+}
+?>
+```
+
+### Get Site URLs
+
+```php
+<?php
+use function Dude_GeoIP_Redirect\{get_mainsite_id, get_multisite_id};
+
+$eu_url = get_home_url( get_mainsite_id() );
+$us_url = get_home_url( get_multisite_id() );
+?>
+```
+
+## File Structure
+
+```
+dude-geoip-redirect/
+├── css/
+│   └── style.css              # Toast notification styles
+├── inc/
+│   ├── helpers.php            # Helper functions (site IDs, region detection)
+│   ├── redirects.php          # Core redirect logic
+│   └── toast.php              # Toast notification rendering
+├── js/
+│   └── toast.js               # Toast interaction handling
+├── vendor/                    # Composer dependencies
+├── CHANGELOG.md               # Version history
+├── composer.json              # Dependency management
+├── dude-geoip-redirect.php    # Main plugin file
+├── phpcs.xml                  # Code standards configuration
+└── README.md                  # This file
+```
+
+## Cookies & Privacy
+
+The plugin sets the following cookies:
+
+| Cookie Name | Purpose | Duration | Attributes |
+|-------------|---------|----------|------------|
+| `redirected` | Stores user's site preference | 30 days | HttpOnly, Secure (on HTTPS) |
+
+**GDPR Compliance Note**: These cookies are functional cookies necessary for site operation. You may need to document this in your privacy policy.
+
+## Development
+
+### Testing
+
+**Test automatic redirects:**
+1. Clear cookies and browser cache
+2. Use a VPN to change your apparent location
+3. Visit the site opposite regional site
+
+**Test manual override:**
+1. Add `?set_region=eu` or `?set_region=us` to any URL
+2. Verify redirect and cookie creation
+
+**Test toast notifications:**
+1. Set cookie manually: `document.cookie="redirected=1; max-age=2592000; path=/"`
+2. Visit the opposite regional site
+3. Verify toast appears and can be dismissed
+
+## Troubleshooting
+
+### Redirects Not Working
+
+1. **Check if plugin is network activated**
+2. **Clear cookies**: Delete the `redirected` cookie
+3. **Check server variables**: Ensure `$_SERVER['COUNTRY_CODE']` or equivalent exists
+
+### Toast Not Appearing
+
+1. **Clear sessionStorage**: `sessionStorage.removeItem('geoip-toast-dismissed')`
+2. **Check console for JS errors**
+3. **Verify cookie exists**: Check browser DevTools → Application → Cookies
+4. **Ensure assets are loading**: Check Network tab for `style.css` and `toast.js`
+
+### Redirect Loops
+
+1. **Check site IDs**: Ensure `get_mainsite_id()` and `get_multisite_id()` are correct
+2. **Verify region detection**: Make sure function returns 'eu' or 'us' (lowercase)
+3. **Check for conflicting plugins**: Disable other redirect plugins temporarily
+
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md) for version history.
+
+---
+
+**Note**: This plugin is specifically designed for multisite installations with regional site variants. For single-site installations or different use cases, modifications may be required.
