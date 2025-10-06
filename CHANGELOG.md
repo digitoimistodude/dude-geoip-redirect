@@ -1,5 +1,12 @@
 # Changelog
 
+### 1.2.0: 2025-10-06
+* Simplify sessionStorage key from 'geoip-toast-dismissed' to 'toast-dismissed'
+* Add return statement comment in helpers.php for production setup clarity
+* Add automatic environment-based region detection (development uses mock, staging/production use real detection)
+* Implement dual GeoIP detection: Cloudflare headers (primary) with server GeoIP module fallback
+* Add complete 27-country EU list for accurate region classification
+
 ### 1.1.0: 2025-10-02
 
 * Add toast notification system to inform users when they're on the wrong regional site
