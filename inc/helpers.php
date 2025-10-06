@@ -22,7 +22,30 @@ function get_multisite_id() {
 } // end get_multisite_id
 
 function get_detected_region() {
-  return 'us'; // Mock for dev, replace with following in prod:
-  // $country = $_SERVER['COUNTRY_CODE'] ?? 'UNKNOWN';
-  // $region  = $_SERVER['REGION_SITE']  ?? 'UNKNOWN';
+  // DEVELOPMENT MOCK (since Cloudflare or GeoIP module isnt configured in dev):
+  if ( 'development' === getenv( 'WP_ENV' ) ) {
+    return 'us';
+  }
+
+  // PRODUCTION: Try Cloudflare first, fallback to to server GeoIP
+  $cloudflare_country_header = $_SERVER['HTTP_CF_IPCOUNTRY'] ?? ''; // phpcs:ignore
+
+  if ( ! empty( $cloudflare_country_header ) ) {
+    var_dump( 'Cloudflare reading the region' );
+    // Cloudflare detected country - use it
+    $eu_countries = [
+      'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', // phpcs:ignore
+      'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', // phpcs:ignore
+      'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE'                    // phpcs:ignore
+    ];
+    $region = in_array( $cloudflare_country_header, $eu_countries ) ? 'eu' : 'us';
+    var_dump( $region );
+    return $region;
+  }
+
+  // Fallback to server-level GeoIP
+  $region  = $_SERVER['REGION_SITE']  ?? 'UNKNOWN'; // phpcs:ignore
+  var_dump( 'GeoIP module reading the region' );
+  var_dump( $region );
+  return $region;
 }
