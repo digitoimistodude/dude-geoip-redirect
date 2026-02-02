@@ -1,5 +1,21 @@
 # Changelog
 
+### 1.3.0: 2026-02-02
+
+* Add multisite requirement check with admin notice for single-site installs
+* Add filter `dude_geoip_mainsite_id` to customize EU site ID
+* Add filter `dude_geoip_multisite_id` to customize US site ID
+* Add filter `dude_geoip_eu_countries` to customize EU country list
+* Add filter `dude_geoip_dev_region` to customize development mode region
+* Add filter `dude_geoip_cookie_expiry` to customize cookie lifetime
+* Add proper error handling for unknown regions (no redirect when detection fails)
+* Rename cookie from generic 'redirected' to 'geoip_redirected'
+* Add input sanitization with sanitize_text_field() and wp_unslash()
+* Change wp_redirect() to wp_safe_redirect() for security
+* Add strict comparison to in_array() calls
+* Add helper functions set_redirect_cookie() and has_redirect_cookie()
+* Add plugin header requirements (WordPress 6.8.0+, PHP 8.3, Network: true)
+
 ### 1.2.0: 2025-10-06
 * Simplify sessionStorage key from 'geoip-toast-dismissed' to 'toast-dismissed'
 * Add return statement comment in helpers.php for production setup clarity

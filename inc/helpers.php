@@ -12,10 +12,10 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Cookie name used for storing redirect preference.
  */
-const COOKIE_NAME = 'dude_geoip_redirected';
+const COOKIE_NAME = 'geoip_redirected';
 
 function get_plugin_version() {
-  return '0.1.0';
+  return '1.3.0';
 }
 
 /**
