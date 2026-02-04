@@ -1,5 +1,11 @@
 # Changelog
 
+### 1.4.0: 2026-02-04
+
+* Remove Cloudflare header detection, use Nginx GeoIP module exclusively
+* Remove `get_eu_countries()` function (EU mapping now handled by Nginx)
+* Remove `dude_geoip_eu_countries` filter (no longer applicable)
+
 ### 1.3.0: 2026-02-02
 
 * Add multisite requirement check with admin notice for single-site installs

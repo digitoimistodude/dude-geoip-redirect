@@ -15,7 +15,7 @@ defined( 'ABSPATH' ) || exit;
 const COOKIE_NAME = 'geoip_redirected';
 
 function get_plugin_version() {
-  return '1.3.0';
+  return '1.4.0';
 }
 
 /**
@@ -37,53 +37,27 @@ function get_multisite_id() {
 } // end get_multisite_id
 
 /**
- * Get the list of EU country codes.
- *
- * @return array Array of ISO 3166-1 alpha-2 country codes.
- */
-function get_eu_countries() {
-  $eu_countries = [
-    'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR',
-    'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL',
-    'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE',
-  ];
-
-  return apply_filters( 'dude_geoip_eu_countries', $eu_countries );
-} // end get_eu_countries
-
-/**
  * Detect the user's region based on IP geolocation.
  *
  * Detection order:
  * 1. Development mode mock
- * 2. Cloudflare CF-IPCountry header
- * 3. Server GeoIP module (REGION_SITE)
+ * 2. Server GeoIP module (REGION_SITE)
  *
  * @return string 'eu', 'us', or 'unknown' if detection fails.
  */
 function get_detected_region() {
-  // DEVELOPMENT MOCK (since Cloudflare or GeoIP module isnt configured in dev):
+  // DEVELOPMENT MOCK (since GeoIP module isn't configured in dev):
   if ( 'development' === getenv( 'WP_ENV' ) ) {
-    return apply_filters( 'dude_geoip_dev_region', 'us' );
+    return apply_filters( 'dude_geoip_dev_region', 'eu' );
   }
 
-  // PRODUCTION: Try Cloudflare first, fallback to server GeoIP
-  $cloudflare_country_header = isset( $_SERVER['HTTP_CF_IPCOUNTRY'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_CF_IPCOUNTRY'] ) ) : ''; // phpcs:ignore
-
-  if ( ! empty( $cloudflare_country_header ) ) {
-    $eu_countries = get_eu_countries();
-    $region = in_array( $cloudflare_country_header, $eu_countries, true ) ? 'eu' : 'us';
-    return $region;
-  }
-
-  // Fallback to server-level GeoIP
+  // Server-level GeoIP (passed from Nginx via FastCGI)
   $server_region = isset( $_SERVER['REGION_SITE'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REGION_SITE'] ) ) : ''; // phpcs:ignore
 
-  if ( empty( $server_region ) || 'UNKNOWN' === strtoupper( $server_region ) ) {
+  if ( empty( $server_region ) || 'unknown' === strtolower( $server_region ) ) {
     return 'unknown';
   }
 
-  // Normalize server region to our format
   $server_region = strtolower( $server_region );
   if ( in_array( $server_region, [ 'eu', 'us' ], true ) ) {
     return $server_region;
