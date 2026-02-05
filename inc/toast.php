@@ -49,7 +49,7 @@ function render_us_toast() {
   <div id="geoip-toast" class="geoip-toast">
     <div class="geoip-toast-content">
       <span class="geoip-toast-message">
-        You're viewing the EU site. <a href="<?php echo esc_url( get_home_url( get_multisite_id() ) ); ?>" class="geoip-toast-link">Switch to US site</a>
+        You're viewing the EU site. <a href="<?php echo esc_url( get_home_url( get_multisite_id() ) ); ?>" class="geoip-toast-link">Switch to the Global site</a>
       </span>
       <button class="geoip-toast-dismiss" aria-label="Dismiss notification">×</button>
     </div>
@@ -62,7 +62,7 @@ function render_eu_toast() {
   <div id="geoip-toast" class="geoip-toast">
     <div class="geoip-toast-content">
       <span class="geoip-toast-message">
-        You're viewing the US site. <a href="<?php echo esc_url( get_home_url( get_mainsite_id() ) ); ?>" class="geoip-toast-link">Switch to EU site</a>
+        You're viewing the Global site. <a href="<?php echo esc_url( get_home_url( get_mainsite_id() ) ); ?>" class="geoip-toast-link">Switch to the EU site</a>
       </span>
       <button class="geoip-toast-dismiss" aria-label="Dismiss notification">×</button>
     </div>
