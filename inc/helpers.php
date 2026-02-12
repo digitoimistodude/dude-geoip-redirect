@@ -15,7 +15,7 @@ defined( 'ABSPATH' ) || exit;
 const COOKIE_NAME = 'geoip_redirected';
 
 function get_plugin_version() {
-  return '1.4.0';
+  return '1.4.1';
 }
 
 /**

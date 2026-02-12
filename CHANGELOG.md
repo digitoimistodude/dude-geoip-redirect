@@ -1,5 +1,9 @@
 # Changelog
 
+### 1.4.1: 2026-02-12
+
+* Skip GeoIP redirects for search engine crawlers and known bots to preserve SEO indexing and hreflang signals
+
 ### 1.4.0: 2026-02-04
 
 * Remove Cloudflare header detection, use Nginx GeoIP module exclusively
