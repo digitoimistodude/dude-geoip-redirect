@@ -63,9 +63,9 @@ function handle_redirects() {
 
       // Redirect to appropriate site
       if ( 'us' === $set_region ) {
-        wp_safe_redirect( get_home_url( get_multisite_id() ) ); // US site
+        wp_safe_redirect( get_corresponding_url( get_multisite_id() ) ); // US site
       } else {
-        wp_safe_redirect( get_home_url( get_mainsite_id() ) ); // EU site
+        wp_safe_redirect( get_corresponding_url( get_mainsite_id() ) ); // EU site
       }
       exit;
     }

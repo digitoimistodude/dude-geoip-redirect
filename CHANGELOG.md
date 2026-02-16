@@ -1,5 +1,11 @@
 # Changelog
 
+### 1.5.0: 2026-02-16
+
+* Add `get_corresponding_url()` helper to resolve matching posts across sites using `_sync_source_post_id` meta
+* Region toggle and toast switcher now link to the corresponding post on the other site instead of the homepage
+* Manual region switch (`?set_region`) now redirects to the corresponding post instead of the homepage
+
 ### 1.4.1: 2026-02-12
 
 * Skip GeoIP redirects for search engine crawlers and known bots to preserve SEO indexing and hreflang signals

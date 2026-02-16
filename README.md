@@ -7,6 +7,7 @@ A WordPress multisite plugin that automatically redirects users to the appropria
 - **Automatic geographic redirect** - Redirects users to the appropriate regional site based on their IP address location (EU / outside EU)
 - **Persistent user preferences** - Remembers user's site choice for 30 days using secure cookies
 - **Toast notification** - Shows non-intrusive notification when users are on the "wrong" regional site
+- **Cross-site post linking** - Region toggle and toast link to the corresponding post on the other site using content sync meta
 - **Manual region switching** - Allows users to manually override automatic detection via URL parameters
 - **Admin protection** - Prevents redirects in WordPress admin area
 
@@ -76,17 +77,17 @@ function get_detected_region() {
 }
 ```
 
-## How It Works
+## How it works
 
-### Redirect Logic
+### Redirect logic
 
-1. **First Visit (no cookie)**:
+1. **First visit (no cookie)**:
    - Plugin detects user's geographic region via IP
    - Redirects EU users to Site ID 1 (EU site)
    - Redirects non-EU users to Site ID 2 (US site)
    - Sets a 30-day cookie to remember the redirect
 
-2. **Subsequent Visits (cookie exists)**:
+2. **Subsequent visits (cookie exists)**:
    - No automatic redirect occurs
    - If user is on the "wrong" site, shows toast notification
    - User can switch sites via toast link
@@ -96,7 +97,7 @@ function get_detected_region() {
    - This sets a persistent cookie and redirects immediately
    - Prevents redirect loop when user first enters the correct site and uses the "EU/US" toggle to navigate to the other site. Without setting the cookie here, user would get redirected back to their original site once to set the cookie
 
-### Toast Notification System
+### Toast notification system
 
 The plugin shows a dismissible toast notification at the bottom of the page when:
 
@@ -108,9 +109,9 @@ The plugin shows a dismissible toast notification at the bottom of the page when
 - Can be dismissed with the × button
 - Provides a direct link to switch to the appropriate site
 
-## Usage Examples
+## Usage examples
 
-### Manual Region Switching
+### Manual region switching
 
 Add these links to your site navigation or footer:
 
@@ -123,7 +124,7 @@ Add these links to your site navigation or footer:
 <?php endif; ?>
 ```
 
-### Check Current Region in Templates
+### Check current region in templates
 
 ```php
 <?php
@@ -139,7 +140,7 @@ if ( 'eu' === $region ) {
 ?>
 ```
 
-### Get Site URLs
+### Get site URLs
 
 ```php
 <?php
@@ -150,7 +151,7 @@ $us_url = get_home_url( get_multisite_id() );
 ?>
 ```
 
-## File Structure
+## File structure
 
 ```
 dude-geoip-redirect/
@@ -170,15 +171,15 @@ dude-geoip-redirect/
 └── README.md                  # This file
 ```
 
-## Cookies & Privacy
+## Cookies & privacy
 
 The plugin sets the following cookies:
 
 | Cookie Name | Purpose | Duration | Attributes |
 |-------------|---------|----------|------------|
-| `redirected` | Stores user's site preference | 30 days | HttpOnly, Secure (on HTTPS) |
+| `geoip_redirected` | Stores user's site preference | 30 days | HttpOnly, Secure (on HTTPS) |
 
-**GDPR Compliance Note**: These cookies are functional cookies necessary for site operation. You may need to document this in your privacy policy.
+**GDPR compliance note**: These cookies are functional cookies necessary for site operation. You may need to document this in your privacy policy.
 
 ## Development
 
@@ -194,26 +195,26 @@ The plugin sets the following cookies:
 2. Verify redirect and cookie creation
 
 **Test toast notifications:**
-1. Set cookie manually: `document.cookie="redirected=1; max-age=2592000; path=/"`
+1. Set cookie manually: `document.cookie="geoip_redirected=1; max-age=2592000; path=/"`
 2. Visit the opposite regional site
 3. Verify toast appears and can be dismissed
 
 ## Troubleshooting
 
-### Redirects Not Working
+### Redirects not working
 
 1. **Check if plugin is network activated**
-2. **Clear cookies**: Delete the `redirected` cookie
+2. **Clear cookies**: Delete the `geoip_redirected` cookie
 3. **Check server variables**: Ensure `$_SERVER['COUNTRY_CODE']` or equivalent exists
 
-### Toast Not Appearing
+### Toast not appearing
 
 1. **Clear sessionStorage**: `sessionStorage.removeItem('geoip-toast-dismissed')`
 2. **Check console for JS errors**
 3. **Verify cookie exists**: Check browser DevTools → Application → Cookies
 4. **Ensure assets are loading**: Check Network tab for `style.css` and `toast.js`
 
-### Redirect Loops
+### Redirect loops
 
 1. **Check site IDs**: Ensure `get_mainsite_id()` and `get_multisite_id()` are correct
 2. **Verify region detection**: Make sure function returns 'eu' or 'us' (lowercase)
