@@ -7,7 +7,12 @@
   box-shadow: 0 8px 32px rgb(0 0 0 / 0.3);
   color: white;
   display: none;
-  font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif;
+  font-family:
+    -apple-system,
+    BlinkMacSystemFont,
+    Segoe UI,
+    Roboto,
+    sans-serif;
   font-size: 13px;
   left: 50%;
   max-width: 90%;
@@ -41,7 +46,9 @@
   border-radius: var(--border-radius-gradient-border);
   content: '';
   inset: 0;
-  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
   mask-composite: exclude;
   padding: var(--border-gradient-border-width);
   pointer-events: var(--pointer-events-gradient-border);
@@ -77,8 +84,10 @@
   font-size: 18px;
   height: 20px;
   padding: 0;
+  position: relative;
   transition: color 0.2s;
   width: 20px;
+  z-index: 20;
 }
 
 .geoip-toast-dismiss:hover,
