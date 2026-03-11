@@ -86,14 +86,14 @@ function handle_redirects() {
 
   if ( 'eu' === $detected_region && $current_blog_id !== get_mainsite_id() ) {
     set_redirect_cookie();
-    wp_safe_redirect( get_home_url( get_mainsite_id() ) );
+    wp_safe_redirect( get_corresponding_url( get_mainsite_id() ) );
     exit;
   }
 
   // If user is anywhere else than EU, redirect to multisite
   if ( 'eu' !== $detected_region && $current_blog_id !== get_multisite_id() ) {
     set_redirect_cookie();
-    wp_safe_redirect( get_home_url( get_multisite_id() ) );
+    wp_safe_redirect( get_corresponding_url( get_multisite_id() ) );
     exit;
   }
 }

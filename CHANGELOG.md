@@ -1,5 +1,8 @@
 # Changelog
 
+### 1.5.1: 2026-03-11
+* Fix GeoIP redirect to preserve the user's intended page when redirecting between EU and global sites
+
 ### 1.5.0: 2026-02-16
 
 * Add `get_corresponding_url()` helper to resolve matching posts across sites using `_sync_source_post_id` meta
