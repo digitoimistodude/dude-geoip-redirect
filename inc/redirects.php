@@ -41,7 +41,7 @@ function handle_redirects() {
 
   $user_agent = $_SERVER['HTTP_USER_AGENT'] ?? ''; // phpcs:ignore
 
-  $bots = [ 'googlebot', 'bingbot', 'facebookexternalhit', 'twitterbot', 'linkedinbot', 'pinterest', 'ahrefsbot', 'gptbot' ];
+  $bots = [ 'googlebot', 'bingbot', 'facebookexternalhit', 'twitterbot', 'linkedinbot', 'pinterest', 'ahrefsbot', 'gptbot', 'semrushbot' ];
 
   foreach ( $bots as $bot ) {
     // $user_agent returns a string like this:

@@ -1,5 +1,8 @@
 # Changelog
 
+### 1.5.2: 2026-03-31
+* Add semrushbot to redirect exclusion list
+
 ### 1.5.1: 2026-03-11
 * Fix GeoIP redirect to preserve the user's intended page when redirecting between EU and global sites
 
