@@ -1,5 +1,8 @@
 # Changelog
 
+### 1.5.3: 2026-04-27
+* Add siteauditbot to redirect exclusion list, which is semrush real user agent name Ref: UP-730
+
 ### 1.5.2: 2026-03-31
 * Add semrushbot to redirect exclusion list
 
