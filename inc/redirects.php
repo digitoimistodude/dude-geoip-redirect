@@ -53,6 +53,14 @@ function handle_redirects() {
 
   $current_blog_id = get_current_blog_id();
 
+  // Cookie must be set on the target site, cookies from cross-redirect responses
+  // aren't reliably sent with the follow-up request.
+  if ( isset( $_GET['_switch_region'] ) ) {
+    set_redirect_cookie();
+    wp_safe_redirect( remove_query_arg( '_switch_region' ) );
+    exit;
+  }
+
   // Check if user has manually chosen the site
   if ( isset( $_GET['set_region'] ) ) { // phpcs:ignore
     $set_region = sanitize_text_field( wp_unslash( $_GET['set_region'] ) ); // phpcs:ignore

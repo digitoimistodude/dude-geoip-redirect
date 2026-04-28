@@ -39,7 +39,6 @@ function maybe_load_plugin() {
   include plugin_dir_path( __FILE__ ) . '/inc/helpers.php';
   include plugin_dir_path( __FILE__ ) . '/inc/redirects.php';
   include plugin_dir_path( __FILE__ ) . '/inc/toast.php';
-  include plugin_dir_path( __FILE__ ) . '/inc/rest.php';
 
   // Initialize redirect handling
   add_action( 'template_redirect', __NAMESPACE__ . '\handle_redirects' );
