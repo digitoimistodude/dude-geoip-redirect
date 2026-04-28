@@ -1,5 +1,8 @@
 # Changelog
 
+### 1.5.4: 2026-04-28
+* Add REST endpoint for region switching, Ref: UP-732
+
 ### 1.5.3: 2026-04-27
 * Add siteauditbot to redirect exclusion list, which is semrush real user agent name Ref: UP-730
 
