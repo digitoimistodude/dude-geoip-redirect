@@ -2,6 +2,7 @@
 
 ### 1.5.5: 2026-10-16
 * Add AI fetchers to redirect exclusion list, Ref: UP-964
+* Skip redirects for .md and .txt requests, Ref: UP-964
 
 ### 1.5.4: 2026-04-28
 * Add REST endpoint for region switching, Ref: UP-732

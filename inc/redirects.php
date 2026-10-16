@@ -39,6 +39,14 @@ function handle_redirects() {
     return; // Don't redirect in admin area
   }
 
+  // Don't redirect machine-readable files (robots.txt, llms.txt, .md page versions).
+  // They are the same on both sites and the fallback would serve the homepage instead.
+  $request_path = wp_parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ) ?? ''; // phpcs:ignore
+
+  if ( preg_match( '/\.(md|txt)$/i', $request_path ) ) {
+    return;
+  }
+
   $user_agent = $_SERVER['HTTP_USER_AGENT'] ?? ''; // phpcs:ignore
 
   $bots = [
