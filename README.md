@@ -10,6 +10,8 @@ A WordPress multisite plugin that automatically redirects users to the appropria
 - **Cross-site post linking** - Region toggle and toast link to the corresponding post on the other site using content sync meta
 - **Manual region switching** - Allows users to manually override automatic detection via URL parameters
 - **Admin protection** - Prevents redirects in WordPress admin area
+- **Crawler exclusion** - Skips redirects for search engine crawlers, SEO tools and AI fetchers, so every regional site can be indexed
+- **Machine-readable files** - Never redirects `.md` and `.txt` requests (robots.txt, llms.txt, Markdown page versions)
 
 ## Requirements
 
@@ -80,6 +82,11 @@ function get_detected_region() {
 ## How it works
 
 ### Redirect logic
+
+0. **Skipped requests** (no redirect, no cookie):
+   - Admin area
+   - Paths ending in `.md` or `.txt`
+   - User agents on the bot list in `inc/redirects.php` (e.g. Googlebot, GPTBot, ClaudeBot, PerplexityBot)
 
 1. **First visit (no cookie)**:
    - Plugin detects user's geographic region via IP
