@@ -1,5 +1,8 @@
 # Changelog
 
+### 1.5.7: 2026-12-15
+* Add release workflow for plugin zip, Ref: DEV-3435
+
 ### 1.5.6: 2026-12-15
 * Add GPL-3.0 license file, Ref: UP-1017
 * Remove REST endpoint from 1.5.4 changelog, Ref: UP-1017
