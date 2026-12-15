@@ -1,5 +1,8 @@
 # Changelog
 
+### 1.5.6: 2026-12-15
+* Add GPL-3.0 license file, Ref: UP-1017
+
 ### 1.5.5: 2026-10-16
 * Add AI fetchers to redirect exclusion list, Ref: UP-964
 * Skip redirects for .md and .txt requests, Ref: UP-964
