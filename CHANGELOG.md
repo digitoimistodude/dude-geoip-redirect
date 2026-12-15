@@ -2,6 +2,7 @@
 
 ### 1.5.6: 2026-12-15
 * Add GPL-3.0 license file, Ref: UP-1017
+* Remove REST endpoint from 1.5.4 changelog, Ref: UP-1017
 
 ### 1.5.5: 2026-10-16
 * Add AI fetchers to redirect exclusion list, Ref: UP-964
@@ -9,7 +10,6 @@
 * Document skipped requests in README, Ref: UP-964
 
 ### 1.5.4: 2026-04-28
-* Add REST endpoint for region switching, Ref: UP-732
 * Fix region toggle to set cookie on target site, resolving first-click redirect issue, Ref: UP-732
 
 ### 1.5.3: 2026-04-27
