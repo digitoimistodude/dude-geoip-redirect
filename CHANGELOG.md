@@ -3,6 +3,7 @@
 ### 1.5.6: 2026-12-15
 * Add GPL-3.0 license file, Ref: UP-1017
 * Remove REST endpoint from 1.5.4 changelog, Ref: UP-1017
+* Update README to match current code, Ref: UP-1017
 
 ### 1.5.5: 2026-10-16
 * Add AI fetchers to redirect exclusion list, Ref: UP-964
