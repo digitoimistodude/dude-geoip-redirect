@@ -35,6 +35,12 @@ A WordPress multisite plugin that automatically redirects users to the appropria
 
 3. Configure your GeoIP detection (see Configuration section below)
 
+## Updates
+
+WordPress shows new versions on the Plugins page and installs them like any other plugin update. The updates come from this repository's releases, through Dude's update server.
+
+If you maintain your own fork, remove the `PucFactory::buildUpdateChecker()` call from `dude-geoip-redirect.php` or point it to your own update server. Otherwise an update replaces your changes with this version.
+
 ## Configuration
 
 ### Site IDs
@@ -178,6 +184,7 @@ dude-geoip-redirect/
 │   └── toast.php              # Toast notification rendering
 ├── js/
 │   └── toast.js               # Toast interaction handling
+├── plugin-update-checker/     # Update checker library (MIT license)
 ├── CHANGELOG.md               # Version history
 ├── composer.json              # Dependency management
 ├── dude-geoip-redirect.php    # Main plugin file

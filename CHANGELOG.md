@@ -1,5 +1,8 @@
 # Changelog
 
+### 1.6.0: 2026-12-15
+* Add updates through Plugin Update Checker, Ref: DEV-3437
+
 ### 1.5.7: 2026-12-15
 * Add release workflow for plugin zip, Ref: DEV-3435
 

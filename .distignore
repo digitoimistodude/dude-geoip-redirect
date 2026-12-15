@@ -4,7 +4,7 @@
 .git
 .github
 node_modules
-vendor
+/vendor
 
 # Files
 .distignore

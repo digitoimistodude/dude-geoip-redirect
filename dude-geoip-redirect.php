@@ -3,7 +3,7 @@
  * Plugin Name: Dude GeoIP Redirect
  * Plugin URI: https://www.dude.fi
  * Description: Redirects users based on their geographic location using IP address detection.
- * Version: 1.5.7
+ * Version: 1.6.0
  * Author: Digitoimisto Dude Oy
  * Author URI: https://github.com/digitoimistodude/dude-geoip-redirect
  * Text Domain: dude-geoip-redirect
@@ -17,12 +17,18 @@
 
 namespace Dude_GeoIP_Redirect;
 
+use YahnisElsts\PluginUpdateChecker\v5\PucFactory;
+
 // Prevent direct access
 if ( ! defined( 'ABSPATH' ) ) {
   exit;
 }
 
-define( 'DUDE_GEOIP_REDIRECT_VERSION', '1.5.7' );
+define( 'DUDE_GEOIP_REDIRECT_VERSION', '1.6.0' );
+
+// Check for new releases, so WordPress can show and install updates.
+require plugin_dir_path( __FILE__ ) . 'plugin-update-checker/plugin-update-checker.php';
+PucFactory::buildUpdateChecker( 'https://githubupdates.dude.fi/plugins/digitoimistodude/dude-geoip-redirect', __FILE__, 'dude-geoip-redirect' );
 
 /**
  * Check if multisite is enabled before loading the plugin.
